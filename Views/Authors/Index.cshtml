@@ -1,0 +1,129 @@
+@model IEnumerable<LibraryManagementSystem.Models.Author>
+@{
+    ViewData["Title"] = "Автори";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    string sortBy = ViewBag.SortBy ?? "LastName";
+    string sortOrder = ViewBag.SortOrder ?? "asc";
+    string nextOrder = ViewBag.NextOrder ?? "desc";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person-lines-fill me-2"></i>Автори
+        <span class="badge bg-secondary ms-2">@ViewBag.TotalCount</span>
+    </h2>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-lg me-1"></i>Додати автора
+    </a>
+</div>
+
+<!-- Search -->
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" class="form-control" placeholder="Пошук за ім'ям або прізвищем..."
+               value="@ViewBag.Search" />
+        <button type="submit" class="btn btn-outline-secondary">Шукати</button>
+        @if (ViewBag.Search != null)
+        {
+            <a asp-action="Index" class="btn btn-outline-danger">
+                <i class="bi bi-x"></i>
+            </a>
+        }
+    </div>
+    <input type="hidden" name="sortBy" value="@sortBy" />
+    <input type="hidden" name="sortOrder" value="@sortOrder" />
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>
+                        <a asp-action="Index" asp-route-search="@ViewBag.Search" asp-route-sortBy="LastName"
+                           asp-route-sortOrder="@(sortBy == "LastName" ? nextOrder : "asc")"
+                           class="text-white text-decoration-none">
+                            Прізвище
+                            @if (sortBy == "LastName") { <i class="bi bi-arrow-@(sortOrder == "asc" ? "up" : "down")"></i> }
+                        </a>
+                    </th>
+                    <th>
+                        <a asp-action="Index" asp-route-search="@ViewBag.Search" asp-route-sortBy="FirstName"
+                           asp-route-sortOrder="@(sortBy == "FirstName" ? nextOrder : "asc")"
+                           class="text-white text-decoration-none">
+                            Ім'я
+                            @if (sortBy == "FirstName") { <i class="bi bi-arrow-@(sortOrder == "asc" ? "up" : "down")"></i> }
+                        </a>
+                    </th>
+                    <th>
+                        <a asp-action="Index" asp-route-search="@ViewBag.Search" asp-route-sortBy="BirthDate"
+                           asp-route-sortOrder="@(sortBy == "BirthDate" ? nextOrder : "asc")"
+                           class="text-white text-decoration-none">
+                            Дата народження
+                            @if (sortBy == "BirthDate") { <i class="bi bi-arrow-@(sortOrder == "asc" ? "up" : "down")"></i> }
+                        </a>
+                    </th>
+                    <th>Книг</th>
+                    <th class="text-end">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var author in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@author.LastName</td>
+                        <td>@author.FirstName</td>
+                        <td>@(author.BirthDate?.ToString("dd.MM.yyyy") ?? "—")</td>
+                        <td><span class="badge bg-primary">@author.Books.Count</span></td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@author.Id" class="btn btn-sm btn-outline-info me-1">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@author.Id" class="btn btn-sm btn-outline-warning me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@author.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">Авторів не знайдено</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+@if (totalPages > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)"
+                   asp-route-search="@ViewBag.Search" asp-route-sortBy="@sortBy" asp-route-sortOrder="@sortOrder">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i"
+                       asp-route-search="@ViewBag.Search" asp-route-sortBy="@sortBy" asp-route-sortOrder="@sortOrder">
+                        @i
+                    </a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)"
+                   asp-route-search="@ViewBag.Search" asp-route-sortBy="@sortBy" asp-route-sortOrder="@sortOrder">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

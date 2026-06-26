@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Імпорт читачів із Excel";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-upload me-2"></i>Імпорт читачів із Excel</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info">
+                    <strong>Формат файлу Excel (.xlsx):</strong><br/>
+                    Колонки: <code>Ім'я | Прізвище | Email | Телефон</code><br/>
+                    Перший рядок — заголовок.
+                </div>
+
+                <form asp-action="ImportExcel" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Файл Excel</label>
+                        <input type="file" name="file" class="form-control" accept=".xlsx" required />
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-upload me-1"></i>Завантажити
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Скасувати
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

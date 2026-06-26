@@ -1,0 +1,79 @@
+@model LibraryManagementSystem.Models.Reader
+@{
+    ViewData["Title"] = "Деталі читача";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-person-fill me-2"></i>@Model.FullName</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Ім'я</dt>
+                    <dd class="col-sm-9">@Model.FirstName</dd>
+                    <dt class="col-sm-3">Прізвище</dt>
+                    <dd class="col-sm-9">@Model.LastName</dd>
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                    <dt class="col-sm-3">Телефон</dt>
+                    <dd class="col-sm-9">@(Model.Phone ?? "—")</dd>
+                    <dt class="col-sm-3">Видач всього</dt>
+                    <dd class="col-sm-9"><span class="badge bg-info text-dark">@Model.Loans.Count</span></dd>
+                </dl>
+
+                @if (Model.Loans.Any())
+                {
+                    <h6 class="mt-3">Історія видач:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Книга</th>
+                                    <th>Видано</th>
+                                    <th>Термін</th>
+                                    <th>Повернуто</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var loan in Model.Loans.OrderByDescending(l => l.LoanDate))
+                                {
+                                    <tr>
+                                        <td>@(loan.Book?.Title ?? "—")</td>
+                                        <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+                                        <td>@loan.DueDate.ToString("dd.MM.yyyy")</td>
+                                        <td>@(loan.ReturnDate?.ToString("dd.MM.yyyy") ?? "—")</td>
+                                        <td>
+                                            @if (loan.IsReturned)
+                                            {
+                                                <span class="badge bg-success">Повернуто</span>
+                                            }
+                                            else if (loan.IsOverdue)
+                                            {
+                                                <span class="badge bg-danger">Прострочено</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">Активна</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Редагувати
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Назад
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

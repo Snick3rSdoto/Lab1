@@ -1,0 +1,47 @@
+@model LibraryManagementSystem.Models.Author
+@{
+    ViewData["Title"] = "Видалити автора";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-trash me-2"></i>Видалити автора</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    Ви впевнені, що хочете видалити автора <strong>@Model.FullName</strong>?
+                    @if (Model.Books.Any())
+                    {
+                        <br /><strong class="text-danger">Увага: цей автор має @Model.Books.Count книг(и). Видалення неможливе.</strong>
+                    }
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Ім'я</dt>
+                    <dd class="col-sm-8">@Model.FirstName</dd>
+                    <dt class="col-sm-4">Прізвище</dt>
+                    <dd class="col-sm-8">@Model.LastName</dd>
+                    <dt class="col-sm-4">Книг</dt>
+                    <dd class="col-sm-8">@Model.Books.Count</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                @if (!Model.Books.Any())
+                {
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Так, видалити
+                        </button>
+                    </form>
+                }
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Скасувати
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

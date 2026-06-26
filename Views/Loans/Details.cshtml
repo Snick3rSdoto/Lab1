@@ -1,0 +1,66 @@
+@model LibraryManagementSystem.Models.Loan
+@{
+    ViewData["Title"] = "Деталі видачі";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-arrow-left-right me-2"></i>Видача №@Model.Id</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Книга</dt>
+                    <dd class="col-sm-8">
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId">@(Model.Book?.Title ?? "—")</a>
+                    </dd>
+                    <dt class="col-sm-4">Автор</dt>
+                    <dd class="col-sm-8">@(Model.Book?.Author?.FullName ?? "—")</dd>
+                    <dt class="col-sm-4">Читач</dt>
+                    <dd class="col-sm-8">
+                        <a asp-controller="Readers" asp-action="Details" asp-route-id="@Model.ReaderId">@(Model.Reader?.FullName ?? "—")</a>
+                    </dd>
+                    <dt class="col-sm-4">Дата видачі</dt>
+                    <dd class="col-sm-8">@Model.LoanDate.ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-sm-4">Кінцева дата</dt>
+                    <dd class="col-sm-8">@Model.DueDate.ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-sm-4">Дата повернення</dt>
+                    <dd class="col-sm-8">@(Model.ReturnDate?.ToString("dd.MM.yyyy") ?? "Не повернуто")</dd>
+                    <dt class="col-sm-4">Статус</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsReturned)
+                        {
+                            <span class="badge bg-success fs-6">Повернуто</span>
+                        }
+                        else if (Model.IsOverdue)
+                        {
+                            <span class="badge bg-danger fs-6">Прострочено</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark fs-6">Активна</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                @if (!Model.IsReturned)
+                {
+                    <form asp-action="Return" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check2-circle me-1"></i>Відмітити повернення
+                        </button>
+                    </form>
+                }
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Редагувати
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Назад
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

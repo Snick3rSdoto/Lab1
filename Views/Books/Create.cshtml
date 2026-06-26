@@ -1,0 +1,64 @@
+@model LibraryManagementSystem.Models.Book
+@{
+    ViewData["Title"] = "Додати книгу";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Додати книгу</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ISBN" class="form-label fw-semibold"></label>
+                        <input asp-for="ISBN" class="form-control" placeholder="978-0-000-00000-0" />
+                        <span asp-validation-for="ISBN" class="text-danger small"></span>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label asp-for="PublicationYear" class="form-label fw-semibold"></label>
+                            <input asp-for="PublicationYear" class="form-control" type="number" min="1000" max="2100" />
+                            <span asp-validation-for="PublicationYear" class="text-danger small"></span>
+                        </div>
+                        <div class="col">
+                            <label asp-for="Copies" class="form-label fw-semibold"></label>
+                            <input asp-for="Copies" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="Copies" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="AuthorId" class="form-label fw-semibold"></label>
+                        <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.AuthorId">
+                            <option value="">— Оберіть автора —</option>
+                        </select>
+                        <span asp-validation-for="AuthorId" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="GenreId" class="form-label fw-semibold"></label>
+                        <select asp-for="GenreId" class="form-select" asp-items="ViewBag.GenreId">
+                            <option value="">— Оберіть жанр —</option>
+                        </select>
+                        <span asp-validation-for="GenreId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success"><i class="bi bi-check-lg me-1"></i>Зберегти</button>
+                        <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-x-lg me-1"></i>Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
